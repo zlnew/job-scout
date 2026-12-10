@@ -1,0 +1,17 @@
+version: 1
+specs: [.nova/specs/*.md]
+default_profile: standard
+checks:
+  unit:
+    run: 'node --test --test-reporter=junit --test-reporter-destination="$NOVA_REPORT" test/*.test.mjs'
+    report: junit
+    timeout_seconds: 600
+    proves: The test suite passes
+    files: [package.json]
+profiles:
+  standard:
+    checks: [unit]
+    owner_review: false
+rules:
+  - { source: "feature/*", target: "main", merger: owner, profile: standard }
+  - { source: "fix/*", target: "main", merger: owner, profile: standard }
